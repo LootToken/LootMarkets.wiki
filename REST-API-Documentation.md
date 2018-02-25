@@ -14,9 +14,9 @@ POST /search/<transaction_key>/<address>/<operation>
   operation: string        # The contract operation to search for.
 }
 ```
-Response
+**Response**
 
-Success: 200 OK
+Success: ```200 OK```
 ```
 {
   tx_found: bool # Whether the transaction was found.
@@ -34,9 +34,9 @@ GET /inventory/<address>
   address: string  # The address to query for their inventory.
 }
 ```
-Response
+**Response**
 
-Success: 200 OK
+Success: ```200 OK```
 ```
 {
   address: string  # The address the inventory belongs to.
@@ -55,9 +55,10 @@ POST /inventory/give/<address>/<item_ids>
   item_ids: string    # The items to give the address in format e.g. "1,2,3,4,5,6"
 }
 ```
-Response
+**Response**
 
-Success: 200 OK
+
+Success: ```200 OK```
 ```
 {
   transaction_key: string # The transaction key used to search for the details of a transaction
@@ -65,8 +66,8 @@ Success: 200 OK
 ```
 
 ### Remove an item from an address.
-**Request**
 
+**Request**
 ```
 POST /inventory/remove/<address>/<item_id>
 {
@@ -76,7 +77,7 @@ POST /inventory/remove/<address>/<item_id>
 ```
 Response
 
-Success: 200 OK
+Success: ```200 OK```
 ```
 {
   transaction_key: string # The transaction key used to search for the details of a transaction
@@ -87,7 +88,6 @@ Success: 200 OK
 ### Transfer an item from an address, to an address.
 
 **Request**
-
 ```
 POST /inventory/trade/<address_from>/<address_to>/<item_id>
 {
@@ -96,9 +96,8 @@ POST /inventory/trade/<address_from>/<address_to>/<item_id>
   item_id: string         # The item_id being sent.
 }
 ```
-Response
-
-Success: 200 OK
+**Response**
+Success: ```200 OK```
 ```
 {
   transaction_key: string # The transaction key used to search for the details of a transaction.
@@ -110,16 +109,14 @@ Success: 200 OK
 ### Get the owner of the marketplace.
 
 **Request**
-
 ```
 GET /market/owner/<marketplace>
 {
   marketplace: string  # The name of the marketplace to query the owner of.
 }
 ```
-Response
-
-Success: 200 OK
+**Response**
+Success: ```200 OK```
 ```
 {
      marketplace: string #The name of the marketplace.
@@ -138,9 +135,8 @@ POST /market/buy/<address>/<offer_id>
   offer_id: string # The id of the offer being bought.
 }
 ```
-Response
-
-Success: 200 OK
+**Response**
+Success: ```200 OK```
 ```
 {
   transaction_key: string # The transaction key used to search for the details of a transaction.
@@ -159,9 +155,8 @@ POST /market/put/<address>/<item_id>/<price>
   price: int       # The price of the item in LOOT the player has selected.
 }
 ```
-Response
-
-Success: 200 OK
+**Response**
+Success: ```200 OK```
 ```
 {
   transaction_key: string # The transaction key used to search for the details of a transaction.
@@ -179,9 +174,9 @@ POST /market/cancel/<address>/<offer_id>'
   offer_id: string # The id of the offer being cancelled.
 }
 ```
-Response
+***Response***
 
-Success: 200 OK
+Success: ```200 OK```
 ```
 {
   transaction_key: string # The transaction key used to search for the details of a transaction.
@@ -195,9 +190,9 @@ Success: 200 OK
 ```
 GET /market/get
 ```
-Response
+***Response***
 
-Success: 200 OK
+Success: ```200 OK```
 ```
 {
        offers: list        # The list of offer ids that are on the marketplace.
@@ -214,9 +209,9 @@ GET /market/get/<offer_id>
   offer_id: string  # The id of the offer to get on a marketplace.
 }
 ```
-Response
+**Response**
 
-Success: 200 OK
+Success: ```200 OK```
 ```
 {
      offer: list A list containing the information about the offer retrieved.
@@ -225,21 +220,56 @@ Success: 200 OK
 
 ## Wallet calls
 
-### Get the details of an offer on a marketplace.
+### Get the LOOT balance of an address.
 
 **Request**
 ```
-GET /market/get/<offer_id>
+GET /wallet/<address>
 {
-  offer_id: string  # The id of the offer to get on a marketplace.
+  address: string  # The address to get the LOOT balance of.
 }
 ```
-Response
+***Response***
 
-Success: 200 OK
+Success: ```200 OK```
 ```
 {
-     offer: list A list containing the information about the offer retrieved.
+     offer: int   # The LOOT balance of an address.
 }
 ```
+
+### Create a new wallet.
+
+**Request**
+
+POST /wallets/create
+{
+  password: string  # Minimum 8 characters.
+}
+**Response**
+
+Success: ```200 OK```
+
+{
+  address: string   # A new address.
+  nep2_key: string  # NEP2 encrypted private key.
+}
+
+### Claim the GAS in the wallet.
+
+**Request**
+
+POST /wallets/create
+{
+  password: string  # Minimum 8 characters.
+}
+**Response**
+
+Success: ```200 OK```
+
+{
+  address: string   # A new address.
+  nep2_key: string  # NEP2 encrypted private key.
+}
+
 
