@@ -300,3 +300,16 @@ Success: ```200 OK```
 }
 ```
 
+# Error Handling
+## When an error occurs, all API requests return a 4xx status code and the following error payload:
+```
+{
+  errorCode: int,       # Error-code.
+  errorMessage: string  # A description of the problem.
+}
+```
+API Authentication
+All requests must send a valid access token in the HTTP header Authorization with this format: ```Bearer {access-token}```. An example header would look like this:
+
+```Authorization: Bearer 0271b072-80bc-4231-9a73-1f11472fa7fd```
+If the API request does not include a valid access token, the REST api returns ```403 Forbidden```.
