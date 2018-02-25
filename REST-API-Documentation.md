@@ -261,36 +261,42 @@ Success: ```200 OK```
 
 **Request**
 
+```
 POST /wallets/create
 {
   password: string  # Minimum 8 characters.
 }
+```
 
 **Response**
 
+```
 Success: ```200 OK```
 
 {
   address: string   # A new address.
   nep2_key: string  # NEP2 encrypted private key.
 }
+```
 
 ### Claim the GAS in the API wallet.
 
 **Request**
 
-POST /wallets/create
+```
+POST /wallets/
 {
   password: string  # Minimum 8 characters.
 }
+```
 
 **Response**
 
 Success: ```200 OK```
-
+```
 {
   address: string   # A new address.
   nep2_key: string  # NEP2 encrypted private key.
 }
-
+```
 
