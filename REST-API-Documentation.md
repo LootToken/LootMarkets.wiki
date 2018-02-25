@@ -1,6 +1,8 @@
 # API Calls
 
-## Search for a transaction.
+## Inventory Calls
+
+### Search for a transaction.
 
 **Request**
 
@@ -22,7 +24,7 @@ Success: 200 OK
 }
 ```
 
-## Get the inventory of an address.
+### Get the inventory of an address.
 
 **Request**
 
@@ -42,7 +44,7 @@ Success: 200 OK
 }
 ```
 
-## Give an address items.
+### Give an address items.
 
 **Request**
 
@@ -62,7 +64,7 @@ Success: 200 OK
 }
 ```
 
-## Remove an item from an address.
+### Remove an item from an address.
 **Request**
 
 ```
@@ -82,7 +84,7 @@ Success: 200 OK
 ```
 
 
-## Transfer an item from an address, to an address.
+### Transfer an item from an address, to an address.
 
 **Request**
 
@@ -103,9 +105,9 @@ Success: 200 OK
 }
 ```
 
-# Marketplace Calls
+## Marketplace Calls
 
-## Get the owner of the marketplace.
+### Get the owner of the marketplace.
 
 **Request**
 
@@ -125,12 +127,12 @@ Success: 200 OK
 }
 ```
 
-## Buy an offer on a marketplace.
+### Buy an offer on a marketplace.
 
 **Request**
 
 ```
-GET /market/buy/<address>/<offer_id>
+POST /market/buy/<address>/<offer_id>
 {
   address: string  # The address of the player buying the item.
   offer_id: string # The id of the offer being bought.
@@ -145,15 +147,16 @@ Success: 200 OK
 }
 ```
 
-## Buy an offer on a marketplace.
+### Put an offer on a marketplace.
 
 **Request**
 
 ```
-GET /market/buy/<address>/<offer_id>
+POST /market/put/<address>/<item_id>/<price>
 {
-  address: string  # The address of the player buying the item.
-  offer_id: string # The id of the offer being bought.
+  address: string  # The address of the player putting the item.
+  offer_id: string # The id of the item the player wants to put up for offer.
+  price: int       # The price of the item in LOOT the player has selected.
 }
 ```
 Response
@@ -165,5 +168,78 @@ Success: 200 OK
 }
 ```
 
+### Cancel an offer on a marketplace.
 
+**Request**
+
+```
+POST /market/cancel/<address>/<offer_id>'
+{
+  address: string  # The address of the player cancelling the item.
+  offer_id: string # The id of the offer being cancelled.
+}
+```
+Response
+
+Success: 200 OK
+```
+{
+  transaction_key: string # The transaction key used to search for the details of a transaction.
+}
+```
+
+### Get all the offers on a marketplace.
+
+**Request**
+
+```
+GET /market/get
+```
+Response
+
+Success: 200 OK
+```
+{
+       offers: list        # The list of offer ids that are on the marketplace.
+       timeOffersUpdated": # The time the offers were last updated at in the cache.
+}
+```
+
+### Get the details of an offer on a marketplace.
+
+**Request**
+```
+GET /market/get/<offer_id>
+{
+  offer_id: string  # The id of the offer to get on a marketplace.
+}
+```
+Response
+
+Success: 200 OK
+```
+{
+     offer: list A list containing the information about the offer retrieved.
+}
+```
+
+## Wallet calls
+
+### Get the details of an offer on a marketplace.
+
+**Request**
+```
+GET /market/get/<offer_id>
+{
+  offer_id: string  # The id of the offer to get on a marketplace.
+}
+```
+Response
+
+Success: 200 OK
+```
+{
+     offer: list A list containing the information about the offer retrieved.
+}
+```
 
