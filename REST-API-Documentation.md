@@ -1,6 +1,6 @@
 # API Calls
 
-## Inventory Calls
+## Marketplace Calls 
 
 ### Search for a transaction, used for in game smart contract event notification.
 
@@ -109,8 +109,6 @@ Success: ```200 OK```
   transaction_key: string # The transaction key used to search for the details of a transaction.
 }
 ```
-
-## Marketplace Calls
 
 ### Get the owner of a marketplace.
 
