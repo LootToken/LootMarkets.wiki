@@ -1,5 +1,5 @@
 Welcome to the LootToken wiki!
 
-- Whitepaper: COMING SOON!
+- White Paper: COMING SOON!
 - Site: COMING SOON!
 - Socials: COMING SOON!
